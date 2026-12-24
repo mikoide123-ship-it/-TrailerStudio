@@ -1,0 +1,6 @@
+{
+  "name": "Estudio Cortos 2D/3D",
+  "description": "Estudio web para crear cortos animados verticales 9:16 con personajes 2D dibujados por código dentro de escenarios 3D en Three.js, subtítulos dinámicos, audio procedural y exportación de video.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
