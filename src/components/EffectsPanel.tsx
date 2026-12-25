@@ -87,13 +87,13 @@ export function EffectsPanel({
       </div>
 
       {/* Selector de ámbito: Todo el video vs Solo este plano */}
-      <div className="flex items-center gap-1 p-1 bg-[#0B0B0E] rounded-lg border border-[#262632]">
+      <div className="flex items-center gap-1 p-1 bg-[#000000] rounded-lg border border-white/[0.08]">
         <button
           type="button"
           onClick={() => onChangeScope('global')}
           className={`flex-1 py-2 px-2.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
             scope === 'global'
-              ? 'bg-[#1B1B23] text-[#00E5FF] border border-[#00E5FF]/40'
+              ? 'bg-[#111115] text-white border border-white/25'
               : 'text-[#9CA3AF] hover:text-white border border-transparent'
           }`}
         >
@@ -104,7 +104,7 @@ export function EffectsPanel({
           onClick={() => onChangeScope('plano')}
           className={`flex-1 py-2 px-2.5 text-xs font-medium rounded-md transition-colors truncate ${
             scope === 'plano'
-              ? 'bg-[#1B1B23] text-[#FF007F] border border-[#FF007F]/40'
+              ? 'bg-[#111115] text-[#D4D4D8] border border-white/20'
               : 'text-[#9CA3AF] hover:text-white border border-transparent'
           }`}
         >
@@ -113,7 +113,7 @@ export function EffectsPanel({
       </div>
 
       {/* Pila de efectos activos editable */}
-      <div className="space-y-2.5 pt-2 border-t border-[#262632]">
+      <div className="space-y-2.5 pt-2 border-t border-white/[0.08]">
         <div className="flex items-center justify-between">
           <span className="text-xs font-semibold text-white">
             Pila activa ({activeStack.length})
@@ -122,7 +122,7 @@ export function EffectsPanel({
             <button
               type="button"
               onClick={onClearStack}
-              className="text-[11px] text-[#9CA3AF] hover:text-[#FF007F] transition-colors"
+              className="text-[11px] text-[#9CA3AF] hover:text-[#D4D4D8] transition-colors"
             >
               Limpiar todo
             </button>
@@ -130,7 +130,7 @@ export function EffectsPanel({
         </div>
 
         {activeStack.length === 0 ? (
-          <div className="bg-[#0B0B0E] border border-dashed border-[#262632] rounded-lg p-3.5 text-center text-xs text-[#9CA3AF]">
+          <div className="bg-[#000000] border border-dashed border-white/[0.08] rounded-lg p-3.5 text-center text-xs text-[#9CA3AF]">
             Aún no hay efectos en {scope === 'global' ? 'el video global' : 'este plano'}. Añade uno desde el catálogo inferior.
           </div>
         ) : (
@@ -141,8 +141,8 @@ export function EffectsPanel({
               return (
                 <div
                   key={fx.id}
-                  className={`bg-[#0B0B0E] border rounded-lg transition-colors ${
-                    fx.enabled ? 'border-[#262632]' : 'border-[#1E1E27] opacity-65'
+                  className={`bg-[#000000] border rounded-lg transition-colors ${
+                    fx.enabled ? 'border-white/[0.08]' : 'border-[#1E1E27] opacity-65'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 px-3 py-2">
@@ -152,7 +152,7 @@ export function EffectsPanel({
                       className="flex items-center gap-2 min-w-0 flex-1 text-left"
                     >
                       {isExpanded ? (
-                        <ChevronUp className="w-3.5 h-3.5 text-[#00E5FF] shrink-0" />
+                        <ChevronUp className="w-3.5 h-3.5 text-white shrink-0" />
                       ) : (
                         <ChevronDown className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" />
                       )}
@@ -164,8 +164,8 @@ export function EffectsPanel({
                         type="button"
                         onClick={() => onToggleEffect(fx.id)}
                         aria-label={fx.enabled ? 'Ocultar efecto' : 'Mostrar efecto'}
-                        className={`p-1.5 rounded hover:bg-[#1B1B23] ${
-                          fx.enabled ? 'text-[#00E5FF]' : 'text-[#6B7280]'
+                        className={`p-1.5 rounded hover:bg-[#111115] ${
+                          fx.enabled ? 'text-white' : 'text-[#6B7280]'
                         }`}
                       >
                         {fx.enabled ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -175,7 +175,7 @@ export function EffectsPanel({
                         disabled={idx === 0}
                         onClick={() => onMoveEffect(fx.id, -1)}
                         aria-label="Subir capa"
-                        className="p-1.5 rounded text-[#9CA3AF] hover:text-white hover:bg-[#1B1B23] disabled:opacity-30"
+                        className="p-1.5 rounded text-[#9CA3AF] hover:text-white hover:bg-[#111115] disabled:opacity-30"
                       >
                         <ArrowUp className="w-3 h-3" />
                       </button>
@@ -184,7 +184,7 @@ export function EffectsPanel({
                         disabled={idx === activeStack.length - 1}
                         onClick={() => onMoveEffect(fx.id, 1)}
                         aria-label="Bajar capa"
-                        className="p-1.5 rounded text-[#9CA3AF] hover:text-white hover:bg-[#1B1B23] disabled:opacity-30"
+                        className="p-1.5 rounded text-[#9CA3AF] hover:text-white hover:bg-[#111115] disabled:opacity-30"
                       >
                         <ArrowDown className="w-3 h-3" />
                       </button>
@@ -192,7 +192,7 @@ export function EffectsPanel({
                         type="button"
                         onClick={() => onRemoveEffect(fx.id)}
                         aria-label="Eliminar efecto"
-                        className="p-1.5 rounded text-[#9CA3AF] hover:text-[#FF007F] hover:bg-[#1B1B23]"
+                        className="p-1.5 rounded text-[#9CA3AF] hover:text-[#D4D4D8] hover:bg-[#111115]"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -200,7 +200,7 @@ export function EffectsPanel({
                   </div>
 
                   {isExpanded && (
-                    <div className="px-3 pb-3 pt-2 border-t border-[#1F1F29] space-y-2.5 text-[11px] text-[#C7CCD8]">
+                    <div className="px-3 pb-3 pt-2 border-t border-[#1F1F29] space-y-2.5 text-[11px] text-[#D4D4D8]">
                       <label className="flex flex-col gap-1">
                         Intensidad ({Math.round(fx.params.intensity * 100)}%)
                         <input
@@ -253,7 +253,7 @@ export function EffectsPanel({
                             onChange={(e) =>
                               onUpdateEffectParams(fx.id, { primaryColor: e.target.value })
                             }
-                            className="w-full h-7 rounded bg-[#14141A] border border-[#262632] p-0.5 cursor-pointer"
+                            className="w-full h-7 rounded bg-[#0B0B0F] border border-white/[0.08] p-0.5 cursor-pointer"
                           />
                         </label>
                         <label className="flex flex-col gap-1">
@@ -264,7 +264,7 @@ export function EffectsPanel({
                             onChange={(e) =>
                               onUpdateEffectParams(fx.id, { secondaryColor: e.target.value })
                             }
-                            className="w-full h-7 rounded bg-[#14141A] border border-[#262632] p-0.5 cursor-pointer"
+                            className="w-full h-7 rounded bg-[#0B0B0F] border border-white/[0.08] p-0.5 cursor-pointer"
                           />
                         </label>
                       </div>
@@ -277,33 +277,33 @@ export function EffectsPanel({
                             value={fx.params.text}
                             onChange={(e) => onUpdateEffectParams(fx.id, { text: e.target.value })}
                             placeholder="Ej. MIRA ESTO"
-                            className="bg-[#14141A] border border-[#262632] rounded-md px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+                            className="bg-[#0B0B0F] border border-white/[0.08] rounded-md px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-white/35"
                           />
                         </label>
                       )}
 
                       <div className="flex items-center justify-between gap-2 pt-0.5">
-                        <label className="flex items-center gap-1.5 text-[#C7CCD8]">
+                        <label className="flex items-center gap-1.5 text-[#D4D4D8]">
                           <input
                             type="checkbox"
                             checked={fx.params.beatSync}
                             onChange={(e) =>
                               onUpdateEffectParams(fx.id, { beatSync: e.target.checked })
                             }
-                            className="accent-[#00E5FF]"
+                            className="accent-white"
                           />
                           Sincronizar al beat
                         </label>
 
                         {catalogMeta?.supportsBubble && (
-                          <label className="flex items-center gap-1.5 text-[#C7CCD8]">
+                          <label className="flex items-center gap-1.5 text-[#D4D4D8]">
                             <input
                               type="checkbox"
                               checked={fx.params.showBubble}
                               onChange={(e) =>
                                 onUpdateEffectParams(fx.id, { showBubble: e.target.checked })
                               }
-                              className="accent-[#FF007F]"
+                              className="accent-white"
                             />
                             Lupa circular
                           </label>
@@ -325,13 +325,13 @@ export function EffectsPanel({
               value={presetName}
               onChange={(e) => setPresetName(e.target.value)}
               placeholder="Nombre del preset..."
-              className="flex-1 min-w-0 bg-[#0B0B0E] border border-[#262632] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+              className="flex-1 min-w-0 bg-[#000000] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-white/35"
             />
             <button
               type="button"
               onClick={handleSavePreset}
               disabled={!presetName.trim()}
-              className="px-2.5 py-1.5 rounded-lg bg-[#1B1B23] border border-[#262632] text-xs font-medium text-[#00E5FF] hover:border-[#00E5FF]/50 flex items-center gap-1 shrink-0 disabled:opacity-40"
+              className="px-2.5 py-1.5 rounded-lg bg-[#111115] border border-white/[0.08] text-xs font-medium text-white hover:border-white/25 flex items-center gap-1 shrink-0 disabled:opacity-40"
             >
               <BookmarkPlus className="w-3.5 h-3.5" />
               Guardar
@@ -342,20 +342,20 @@ export function EffectsPanel({
 
       {/* Presets guardados */}
       {presets.length > 0 && (
-        <div className="space-y-2 pt-3 border-t border-[#262632]">
+        <div className="space-y-2 pt-3 border-t border-white/[0.08]">
           <span className="text-xs font-semibold text-white block">Mis presets guardados</span>
           <div className="space-y-1.5">
             {presets.map((p) => (
               <div
                 key={p.id}
-                className="flex items-center justify-between gap-2 bg-[#0B0B0E] border border-[#262632] rounded-lg px-3 py-2"
+                className="flex items-center justify-between gap-2 bg-[#000000] border border-white/[0.08] rounded-lg px-3 py-2"
               >
                 <button
                   type="button"
                   onClick={() => onApplyPreset(p)}
                   className="text-left min-w-0 flex-1"
                 >
-                  <span className="text-xs font-medium text-white block truncate hover:text-[#00E5FF]">
+                  <span className="text-xs font-medium text-white block truncate hover:text-white">
                     {p.name}
                   </span>
                   <span className="text-[10px] text-[#9CA3AF]">
@@ -366,7 +366,7 @@ export function EffectsPanel({
                   type="button"
                   onClick={() => onDeletePreset(p.id)}
                   aria-label="Eliminar preset"
-                  className="p-1 text-[#9CA3AF] hover:text-[#FF007F]"
+                  className="p-1 text-[#9CA3AF] hover:text-[#D4D4D8]"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>
@@ -377,7 +377,7 @@ export function EffectsPanel({
       )}
 
       {/* Catálogo filtrable de efectos */}
-      <div className="space-y-3 pt-3 border-t border-[#262632]">
+      <div className="space-y-3 pt-3 border-t border-white/[0.08]">
         <span className="text-xs font-semibold text-white block">Catálogo viral</span>
 
         <div className="flex items-center gap-1 overflow-x-auto pb-1">
@@ -388,8 +388,8 @@ export function EffectsPanel({
               onClick={() => setFilter(t.id)}
               className={`px-2.5 py-1.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0 transition-colors ${
                 filter === t.id
-                  ? 'bg-[#00E5FF] text-[#0B0B0E] font-semibold'
-                  : 'bg-[#0B0B0E] text-[#9CA3AF] border border-[#262632] hover:text-white'
+                  ? 'bg-white text-black font-semibold'
+                  : 'bg-[#000000] text-[#9CA3AF] border border-white/[0.08] hover:text-white'
               }`}
             >
               {t.label}
@@ -401,7 +401,7 @@ export function EffectsPanel({
           {filteredCatalog.map((entry) => (
             <div
               key={entry.type}
-              className="flex items-start justify-between gap-3 bg-[#0B0B0E] border border-[#262632] rounded-lg p-3 hover:border-[#3A3A4A] transition-colors"
+              className="flex items-start justify-between gap-3 bg-[#000000] border border-white/[0.08] rounded-lg p-3 hover:border-white/20 transition-colors"
             >
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-white">{entry.name}</div>
@@ -414,7 +414,7 @@ export function EffectsPanel({
                 onClick={() => {
                   onAddEffect(entry.type);
                 }}
-                className="px-2.5 py-1.5 rounded-md bg-[#1B1B23] border border-[#262632] text-[#00E5FF] hover:border-[#00E5FF] text-[11px] font-medium flex items-center gap-1 shrink-0"
+                className="px-2.5 py-1.5 rounded-md bg-[#111115] border border-white/[0.08] text-white hover:border-white/30 text-[11px] font-medium flex items-center gap-1 shrink-0"
               >
                 <Plus className="w-3 h-3" />
                 Añadir

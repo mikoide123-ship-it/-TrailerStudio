@@ -27,8 +27,8 @@ export function QaPanel({
       <div>
         <h2 className="text-base font-semibold text-white">Control de calidad (QA)</h2>
         <p className="text-xs text-[#9CA3AF] mt-1 leading-relaxed">
-          Adaptación en navegador de <span className="font-mono text-[#C7CCD8]">verify_studio</span> y{' '}
-          <span className="font-mono text-[#C7CCD8]">sbs_sheet</span>. Comprueba que las piernas se muevan al caminar antes de exportar.
+          Adaptación en navegador de <span className="font-mono text-[#D4D4D8]">verify_studio</span> y{' '}
+          <span className="font-mono text-[#D4D4D8]">sbs_sheet</span>. Comprueba que las piernas se muevan al caminar antes de exportar.
         </p>
       </div>
 
@@ -37,7 +37,7 @@ export function QaPanel({
           type="button"
           disabled={busy}
           onClick={onRunWalkQa}
-          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#00E5FF] text-[#0B0B0E] font-semibold text-xs hover:bg-[#33ECFF] transition-colors disabled:opacity-50"
+          className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-4 rounded-xl accent-gradient text-white font-semibold text-xs hover:opacity-95 active:scale-[0.98] transition-[transform,opacity] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
         >
           <Footprints className="w-4 h-4" />
           Verificar caminata (4 fotogramas)
@@ -47,9 +47,9 @@ export function QaPanel({
           type="button"
           disabled={busy}
           onClick={onRunShotQa}
-          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#1B1B23] border border-[#262632] text-white font-medium text-xs hover:border-[#FF007F]/60 transition-colors disabled:opacity-50"
+          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#111115] border border-white/[0.08] text-white font-medium text-xs hover:border-white/25 transition-colors disabled:opacity-50"
         >
-          <Layers className="w-4 h-4 text-[#FF007F]" />
+          <Layers className="w-4 h-4 text-[#D4D4D8]" />
           Generar hoja de todos los planos
         </button>
 
@@ -57,7 +57,7 @@ export function QaPanel({
           type="button"
           disabled={busy}
           onClick={onDownloadCurrentFrame}
-          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#0B0B0E] border border-[#262632] text-[#C7CCD8] font-medium text-xs hover:text-white hover:border-[#3A3A4A] transition-colors disabled:opacity-50"
+          className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-[#000000] border border-white/[0.08] text-[#D4D4D8] font-medium text-xs hover:text-white hover:border-white/20 transition-colors disabled:opacity-50"
         >
           <Camera className="w-4 h-4" />
           Capturar fotograma actual (PNG)
@@ -65,22 +65,22 @@ export function QaPanel({
       </div>
 
       {walkFrames.length > 0 && (
-        <div className="space-y-2 pt-3 border-t border-[#262632]">
+        <div className="space-y-2 pt-3 border-t border-white/[0.08]">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-white">Secuencia de zancada</span>
-            <span className="text-[11px] text-[#00E5FF]">4 cuadros seguidos</span>
+            <span className="text-[11px] text-white">4 cuadros seguidos</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             {walkFrames.map((f) => (
-              <div key={f.label} className="bg-[#0B0B0E] border border-[#262632] rounded-lg overflow-hidden">
+              <div key={f.label} className="bg-[#000000] border border-white/[0.08] rounded-lg overflow-hidden">
                 <img
                   src={f.dataUrl}
                   alt={f.label}
                   className="w-full aspect-[9/16] object-cover"
                 />
                 <div className="px-2 py-1.5 flex items-center justify-between text-[11px]">
-                  <span className="text-[#C7CCD8] truncate">{f.label}</span>
-                  <span className="font-mono text-[#00E5FF] tabular-nums">{f.time.toFixed(2)}s</span>
+                  <span className="text-[#D4D4D8] truncate">{f.label}</span>
+                  <span className="font-mono text-white tabular-nums">{f.time.toFixed(2)}s</span>
                 </div>
               </div>
             ))}
@@ -89,11 +89,11 @@ export function QaPanel({
       )}
 
       {shotFrames.length > 0 && (
-        <div className="space-y-2 pt-3 border-t border-[#262632]">
+        <div className="space-y-2 pt-3 border-t border-white/[0.08]">
           <span className="text-xs font-medium text-white block">Fotogramas clave por plano</span>
           <div className="grid grid-cols-3 gap-1.5">
             {shotFrames.map((f) => (
-              <div key={f.label} className="bg-[#0B0B0E] border border-[#262632] rounded-md overflow-hidden">
+              <div key={f.label} className="bg-[#000000] border border-white/[0.08] rounded-md overflow-hidden">
                 <img
                   src={f.dataUrl}
                   alt={f.label}
@@ -107,13 +107,13 @@ export function QaPanel({
       )}
 
       {sheetUrl && (
-        <div className="pt-3 border-t border-[#262632] space-y-2">
+        <div className="pt-3 border-t border-white/[0.08] space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-white">Hoja de contactos lista</span>
             <button
               type="button"
               onClick={onDownloadSheet}
-              className="flex items-center gap-1.5 text-xs font-medium text-[#00E5FF] hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-xs font-medium text-white hover:text-white transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               Descargar JPEG
@@ -122,7 +122,7 @@ export function QaPanel({
           <img
             src={sheetUrl}
             alt="Hoja de contactos de verificación"
-            className="w-full rounded-lg border border-[#262632]"
+            className="w-full rounded-lg border border-white/[0.08]"
           />
         </div>
       )}

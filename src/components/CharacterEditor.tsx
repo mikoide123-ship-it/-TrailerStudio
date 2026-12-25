@@ -67,6 +67,10 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
     const t0 = performance.now();
 
     const loop = (now: number) => {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(loop);
+        return;
+      }
       const t = (now - t0) / 1000;
       const speed = previewAction === 'correr' ? 11.5 : previewAction === 'caminar' ? 6.8 : 0;
       drawCartoonCharacter(ctx, selected, {
@@ -96,7 +100,7 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
       </div>
 
       {/* Selector de personaje */}
-      <div className="flex items-center gap-1 p-1 bg-[#0B0B0E] rounded-lg border border-[#262632]">
+      <div className="flex items-center gap-1 p-1 bg-[#000000] rounded-lg border border-white/[0.08]">
         {characters.map((c) => (
           <button
             key={c.id}
@@ -104,7 +108,7 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
             onClick={() => setSelectedId(c.id)}
             className={`flex-1 py-2 px-3 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
               c.id === selected.id
-                ? 'bg-[#1B1B23] text-[#00E5FF] border border-[#00E5FF]/40'
+                ? 'bg-[#111115] text-white border border-white/25'
                 : 'text-[#9CA3AF] hover:text-white border border-transparent'
             }`}
           >
@@ -114,8 +118,8 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
       </div>
 
       {/* Vista previa viva del muñeco */}
-      <div className="bg-[#0B0B0E] border border-[#262632] rounded-xl p-3">
-        <div className="flex items-center justify-center h-56 relative overflow-hidden rounded-lg bg-[#111118]">
+      <div className="bg-[#000000] border border-white/[0.08] rounded-xl p-3">
+        <div className="flex items-center justify-center h-56 relative overflow-hidden rounded-lg bg-[#111115]">
           <canvas
             ref={canvasRef}
             width={512}
@@ -134,7 +138,7 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
             <select
               value={previewAction}
               onChange={(e) => setPreviewAction(e.target.value as CharacterAction)}
-              className="bg-[#14141A] border border-[#262632] text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-[#00E5FF]"
+              className="bg-[#0B0B0F] border border-white/[0.08] text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-white/35"
             >
               {PREVIEW_ACTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -148,7 +152,7 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
             <select
               value={previewExpression}
               onChange={(e) => setPreviewExpression(e.target.value as Expression)}
-              className="bg-[#14141A] border border-[#262632] text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-[#00E5FF]"
+              className="bg-[#0B0B0F] border border-white/[0.08] text-white text-xs rounded-lg px-2.5 py-2 focus:outline-none focus:border-white/35"
             >
               {PREVIEW_EXPRESSIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -163,16 +167,16 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
       {/* Parámetros del personaje */}
       <div className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-xs text-[#C7CCD8] flex flex-col gap-1.5">
+          <label className="text-xs text-[#D4D4D8] flex flex-col gap-1.5">
             Nombre
             <input
               type="text"
               value={selected.name}
               onChange={(e) => onChangeCharacter(selected.id, { name: e.target.value })}
-              className="bg-[#0B0B0E] border border-[#262632] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+              className="bg-[#000000] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-white/35"
             />
           </label>
-          <label className="text-xs text-[#C7CCD8] flex flex-col gap-1.5">
+          <label className="text-xs text-[#D4D4D8] flex flex-col gap-1.5 tabular-nums">
             Escala ({selected.scale.toFixed(2)}×)
             <input
               type="range"
@@ -187,12 +191,12 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <label className="text-xs text-[#C7CCD8] flex flex-col gap-1.5">
+          <label className="text-xs text-[#D4D4D8] flex flex-col gap-1.5">
             Peinado / Gorro
             <select
               value={selected.hairStyle}
               onChange={(e) => onChangeCharacter(selected.id, { hairStyle: e.target.value as HairStyle })}
-              className="bg-[#0B0B0E] border border-[#262632] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+              className="bg-[#000000] border border-white/[0.08] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-white/35"
             >
               {HAIR_OPTIONS.map((h) => (
                 <option key={h.value} value={h.value}>
@@ -201,12 +205,12 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
               ))}
             </select>
           </label>
-          <label className="text-xs text-[#C7CCD8] flex flex-col gap-1.5">
+          <label className="text-xs text-[#D4D4D8] flex flex-col gap-1.5">
             Accesorio
             <select
               value={selected.accessory}
               onChange={(e) => onChangeCharacter(selected.id, { accessory: e.target.value as AccessoryStyle })}
-              className="bg-[#0B0B0E] border border-[#262632] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+              className="bg-[#000000] border border-white/[0.08] rounded-lg px-2.5 py-2 text-xs text-white focus:outline-none focus:border-white/35"
             >
               {ACCESSORY_OPTIONS.map((a) => (
                 <option key={a.value} value={a.value}>
@@ -218,53 +222,64 @@ export function CharacterEditor({ characters, onChangeCharacter }: CharacterEdit
         </div>
 
         <div>
-          <span className="text-xs text-[#C7CCD8] block mb-2">Color de acento (zapatillas, accesorio y puños)</span>
-          <div className="flex items-center gap-2 flex-wrap">
-            {COLOR_SWATCHES.map((hex) => (
-              <button
-                key={hex}
-                type="button"
-                onClick={() => onChangeCharacter(selected.id, { accentColor: hex })}
-                aria-label={`Elegir color ${hex}`}
-                className={`w-7 h-7 rounded-lg transition-transform ${
-                  selected.accentColor.toLowerCase() === hex.toLowerCase()
-                    ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#14141A]'
-                    : 'hover:scale-105'
-                }`}
-                style={{ backgroundColor: hex }}
-              />
-            ))}
+          <span className="text-xs text-[#D4D4D8] block mb-2.5">Color de acento (zapatillas, accesorio y puños)</span>
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {COLOR_SWATCHES.map((hex) => {
+              const isSelected = selected.accentColor.toLowerCase() === hex.toLowerCase();
+              return (
+                <button
+                  key={hex}
+                  type="button"
+                  onClick={() => onChangeCharacter(selected.id, { accentColor: hex })}
+                  aria-label={`Elegir color ${hex}`}
+                  aria-pressed={isSelected}
+                  className={`w-7 h-7 rounded-full border border-white/20 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0B0F] ${
+                    isSelected
+                      ? 'scale-110 ring-2 ring-white ring-offset-2 ring-offset-[#0B0B0F]'
+                      : 'hover:scale-105'
+                  }`}
+                  style={{ backgroundColor: hex }}
+                />
+              );
+            })}
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2">
-          <label className="text-[11px] text-[#9CA3AF] flex flex-col gap-1">
-            Chaqueta
-            <input
-              type="color"
-              value={selected.jacketColor}
-              onChange={(e) => onChangeCharacter(selected.id, { jacketColor: e.target.value })}
-              className="w-full h-9 rounded-lg bg-[#0B0B0E] border border-[#262632] p-0.5 cursor-pointer"
-            />
-          </label>
-          <label className="text-[11px] text-[#9CA3AF] flex flex-col gap-1">
-            Cabello
-            <input
-              type="color"
-              value={selected.hairColor}
-              onChange={(e) => onChangeCharacter(selected.id, { hairColor: e.target.value })}
-              className="w-full h-9 rounded-lg bg-[#0B0B0E] border border-[#262632] p-0.5 cursor-pointer"
-            />
-          </label>
-          <label className="text-[11px] text-[#9CA3AF] flex flex-col gap-1">
-            Piel
-            <input
-              type="color"
-              value={selected.skinColor}
-              onChange={(e) => onChangeCharacter(selected.id, { skinColor: e.target.value })}
-              className="w-full h-9 rounded-lg bg-[#0B0B0E] border border-[#262632] p-0.5 cursor-pointer"
-            />
-          </label>
+        <div className="space-y-2">
+          <span className="text-xs text-[#D4D4D8] block">Paleta base</span>
+          <div className="grid grid-cols-3 gap-2">
+            {(
+              [
+                ['Chaqueta', selected.jacketColor, (val: string) => onChangeCharacter(selected.id, { jacketColor: val })],
+                ['Cabello', selected.hairColor, (val: string) => onChangeCharacter(selected.id, { hairColor: val })],
+                ['Piel', selected.skinColor, (val: string) => onChangeCharacter(selected.id, { skinColor: val })],
+              ] as const
+            ).map(([label, hex, onChange]) => (
+              <label
+                key={label}
+                className="group relative min-h-[48px] px-2.5 py-2 rounded-full bg-[#000000] border border-white/[0.08] hover:border-white/25 flex items-center gap-2 cursor-pointer transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-white has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-[#0B0B0F]"
+              >
+                <input
+                  type="color"
+                  value={hex}
+                  onChange={(e) => onChange(e.target.value)}
+                  aria-label={`Color de ${label}`}
+                  className="sr-only"
+                />
+                <span
+                  aria-hidden="true"
+                  className="w-6 h-6 rounded-full border border-white/25 shrink-0 transition-transform group-hover:scale-105"
+                  style={{ backgroundColor: hex }}
+                />
+                <span className="min-w-0 flex flex-col">
+                  <span className="text-[11px] font-medium text-white leading-tight truncate">{label}</span>
+                  <span className="text-[9px] font-mono uppercase text-[#9CA3AF] tabular-nums truncate">
+                    {hex}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -25,6 +25,7 @@ import {
 } from '../studio/types';
 import { AudioVisualizer } from './AudioVisualizer';
 import { MediaUploadPanel } from './MediaUploadPanel';
+import { MonolithSwitch } from './MonolithSwitch';
 import { TimeControlWidget } from './TimeControlWidget';
 
 type MobileTab = 'estudio' | 'efectos' | 'tiempo' | 'exportar';
@@ -90,24 +91,26 @@ export function AndroidMobilePreview({
   return (
     <div className="flex-1 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8 px-4 py-6 max-w-6xl mx-auto w-full">
       {/* Marco interactivo estilo Android Jetpack Compose */}
-      <div className="w-full max-w-[400px] h-[790px] bg-[#0B0B0E] border-[3px] border-[#262632] rounded-[36px] overflow-hidden flex flex-col shrink-0">
+      <div className="w-full max-w-[400px] h-[790px] bg-[#000000] border-[3px] border-white/[0.08] rounded-[36px] overflow-hidden flex flex-col shrink-0">
         {/* Barra de estado Android discreta */}
-        <div className="h-7 px-5 flex items-center justify-between text-[11px] font-mono text-[#C7CCD8] bg-[#0B0B0E] shrink-0">
+        <div className="h-7 px-5 flex items-center justify-between text-[11px] font-mono text-[#D4D4D8] bg-[#000000] shrink-0">
           <span>09:41</span>
-          <span className="text-[10px] text-[#00E5FF]">Android 17 · M3</span>
+          <span className="text-[10px] text-white">Android 17 · M3</span>
         </div>
 
         {/* Barra superior de la app (52px) */}
-        <div className="h-[52px] px-4 flex items-center justify-between border-b border-[#262632] bg-[#0B0B0E] shrink-0">
-          <span className="font-display text-base font-bold text-white truncate">Estudio Cortos</span>
-          <span className="font-mono text-[11px] text-[#00E5FF] tabular-nums shrink-0">
+        <div className="h-[52px] px-4 flex items-center justify-between border-b border-white/[0.08] bg-[#000000] shrink-0">
+          <span className="font-display text-base font-semibold tracking-[-0.02em] text-white truncate">
+            Trailer Studio
+          </span>
+          <span className="font-mono text-[11px] text-white tabular-nums shrink-0">
             {settings.exportResolution === '2k' ? '2K' : '1080p'} · {settings.exportFps}fps
           </span>
         </div>
 
         {/* Monitor vertical 9:16 FIJO en la parte superior */}
-        <div className="px-4 py-3 bg-[#0E0E13] border-b border-[#262632] flex flex-col items-center gap-2 shrink-0">
-          <div className="relative h-[225px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#14141A] border border-[#262632]">
+        <div className="px-4 py-3 bg-[#000000] border-b border-white/[0.08] flex flex-col items-center gap-2 shrink-0">
+          <div className="relative h-[225px] aspect-[9/16] rounded-2xl overflow-hidden bg-[#0B0B0F] border border-white/[0.08]">
             {monitorNode}
           </div>
 
@@ -116,7 +119,7 @@ export function AndroidMobilePreview({
               type="button"
               onClick={onTogglePlay}
               aria-label={isPlaying ? 'Pausar' : 'Reproducir'}
-              className="w-11 h-11 rounded-full bg-[#00E5FF] text-[#0B0B0E] flex items-center justify-center shrink-0 active:scale-95 transition-transform"
+              className="w-11 h-11 rounded-full bg-white text-black flex items-center justify-center shrink-0 active:scale-95 transition-transform"
             >
               {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
             </button>
@@ -131,7 +134,7 @@ export function AndroidMobilePreview({
           {tab === 'estudio' && (
             <div className="space-y-4">
               {!permissionsGranted ? (
-                <div className="bg-[#14141A] border border-[#FF007F]/50 rounded-2xl p-4 space-y-2.5">
+                <div className="bg-[#0B0B0F] border border-white/25 rounded-2xl p-4 space-y-2.5">
                   <div className="text-xs font-semibold text-white">Permisos de medios requeridos</div>
                   <p className="text-[11px] text-[#9CA3AF] leading-relaxed">
                     Android 13–17 requiere <span className="font-mono text-white">READ_MEDIA_AUDIO/VIDEO/IMAGES</span> para reproducir archivos locales en ExoPlayer.
@@ -139,15 +142,15 @@ export function AndroidMobilePreview({
                   <button
                     type="button"
                     onClick={() => setPermissionsGranted(true)}
-                    className="w-full min-h-[44px] rounded-xl bg-[#FF007F] text-white text-xs font-semibold"
+                    className="w-full min-h-[48px] rounded-xl bg-white text-black hover:bg-[#E5E7EB] text-xs font-semibold transition-colors"
                   >
                     Conceder permisos
                   </button>
                 </div>
               ) : (
-                <div className="bg-[#14141A] border border-[#262632] rounded-2xl p-3.5 flex items-center justify-between gap-2">
+                <div className="bg-[#0B0B0F] border border-white/[0.08] rounded-2xl p-3.5 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <ShieldCheck className="w-4 h-4 text-[#00E5FF] shrink-0" />
+                    <ShieldCheck className="w-4 h-4 text-white shrink-0" />
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-white truncate">MediaSessionService activo</div>
                       <div className="text-[11px] text-[#9CA3AF] truncate">ExoPlayer 1.11.2 · Permisos OK</div>
@@ -166,31 +169,44 @@ export function AndroidMobilePreview({
               <div className="space-y-2">
                 <span className="text-xs font-semibold text-white block">Proyecto activo</span>
                 <div className="grid grid-cols-1 gap-1.5">
-                  {stories.map((st) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => onLoadStory(st)}
-                      className={`min-h-[48px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between ${
-                        st.id === story.id
-                          ? 'bg-[#1B1B23] border-[#00E5FF]/60 text-white'
-                          : 'bg-[#14141A] border-[#262632] text-[#C7CCD8]'
-                      }`}
-                    >
-                      <span className="text-xs font-medium truncate">{st.title}</span>
-                      <span className="text-[11px] font-mono text-[#00E5FF] ml-2 shrink-0">{st.totalDuration}s</span>
-                    </button>
-                  ))}
+                  {stories.map((st) => {
+                    const active = st.id === story.id;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => onLoadStory(st)}
+                        className={`min-h-[48px] px-3.5 py-2.5 rounded-xl border text-left flex items-center justify-between gap-2 transition-colors ${
+                          active
+                            ? 'bg-[#14141A] border-white/[0.45] text-white'
+                            : 'bg-[#0B0B0F] border-white/[0.08] text-[#D4D4D8] hover:border-white/20'
+                        }`}
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            aria-hidden="true"
+                            className={`w-1.5 h-1.5 rounded-full bg-white shrink-0 transition-opacity duration-150 ${
+                              active ? 'opacity-100' : 'opacity-0'
+                            }`}
+                          />
+                          <span className="text-xs font-medium truncate">{st.title}</span>
+                        </div>
+                        <span className="text-[11px] font-mono text-[#D4D4D8] tabular-nums ml-2 shrink-0">
+                          {st.totalDuration}s
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <label className="text-xs text-[#C7CCD8] flex flex-col gap-1.5">
+              <label className="text-xs text-[#D4D4D8] flex flex-col gap-1.5">
                 Gancho inicial
                 <input
                   type="text"
                   value={story.hookText}
                   onChange={(e) => onUpdateHookText(e.target.value)}
-                  className="min-h-[44px] bg-[#14141A] border border-[#262632] rounded-xl px-3 text-xs text-white focus:outline-none focus:border-[#00E5FF]"
+                  className="min-h-[44px] bg-[#0B0B0F] border border-white/[0.08] rounded-xl px-3 text-xs text-white focus:outline-none focus:border-white/35"
                 />
               </label>
 
@@ -211,14 +227,14 @@ export function AndroidMobilePreview({
                   Pila activa ({globalEffects.length})
                 </span>
                 {globalEffects.length === 0 ? (
-                  <p className="text-xs text-[#9CA3AF] bg-[#14141A] border border-dashed border-[#262632] rounded-xl p-3 text-center">
+                  <p className="text-xs text-[#9CA3AF] bg-[#0B0B0F] border border-dashed border-white/[0.08] rounded-xl p-3 text-center">
                     Añade un efecto desde el catálogo inferior.
                   </p>
                 ) : (
                   globalEffects.map((fx) => (
                     <div
                       key={fx.id}
-                      className="bg-[#14141A] border border-[#262632] rounded-2xl p-3 space-y-2"
+                      className="bg-[#0B0B0F] border border-white/[0.08] rounded-2xl p-3 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-white truncate">{fx.name}</span>
@@ -227,13 +243,13 @@ export function AndroidMobilePreview({
                             type="checkbox"
                             checked={fx.enabled}
                             onChange={() => onToggleEffect(fx.id)}
-                            className="w-4 h-4 accent-[#00E5FF]"
+                            className="w-4 h-4 accent-white"
                           />
                           <button
                             type="button"
                             onClick={() => onRemoveEffect(fx.id)}
                             aria-label="Eliminar efecto"
-                            className="p-2 text-[#9CA3AF] hover:text-[#FF007F]"
+                            className="p-2 text-[#9CA3AF] hover:text-[#D4D4D8]"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -255,12 +271,12 @@ export function AndroidMobilePreview({
                 )}
               </div>
 
-              <div className="space-y-2 pt-2 border-t border-[#262632]">
+              <div className="space-y-2 pt-2 border-t border-white/[0.08]">
                 <span className="text-xs font-semibold text-white block">Catálogo viral</span>
                 {EFFECT_CATALOG.map((entry) => (
                   <div
                     key={entry.type}
-                    className="bg-[#14141A] border border-[#262632] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 min-h-[56px]"
+                    className="bg-[#0B0B0F] border border-white/[0.08] rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2 min-h-[56px]"
                   >
                     <div className="min-w-0">
                       <div className="text-xs font-semibold text-white truncate">{entry.name}</div>
@@ -269,7 +285,7 @@ export function AndroidMobilePreview({
                     <button
                       type="button"
                       onClick={() => onAddEffect(entry.type)}
-                      className="min-h-[40px] px-3 rounded-xl bg-[#1B1B23] border border-[#262632] text-[#00E5FF] text-xs font-medium flex items-center gap-1 shrink-0"
+                      className="min-h-[40px] px-3 rounded-xl bg-[#111115] border border-white/[0.08] text-white text-xs font-medium flex items-center gap-1 shrink-0"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       Añadir
@@ -288,9 +304,9 @@ export function AndroidMobilePreview({
                 onChange={onChangeGlobalTime}
                 compact
               />
-              <div className="bg-[#14141A] border border-[#262632] rounded-2xl p-3.5 text-xs text-[#9CA3AF] leading-relaxed">
+              <div className="bg-[#0B0B0F] border border-white/[0.08] rounded-2xl p-3.5 text-xs text-[#9CA3AF] leading-relaxed">
                 En la app Kotlin, la velocidad (0.25× a 4×) se aplica mediante{' '}
-                <span className="font-mono text-[#00E5FF]">PlaybackParameters</span> sobre la sesión activa de{' '}
+                <span className="font-mono text-white">PlaybackParameters</span> sobre la sesión activa de{' '}
                 <span className="font-mono text-white">MediaSessionService</span>.
               </div>
             </div>
@@ -306,8 +322,8 @@ export function AndroidMobilePreview({
                     onClick={() => onChangeResolution('1080p')}
                     className={`min-h-[52px] rounded-2xl border text-xs font-semibold ${
                       settings.exportResolution === '1080p'
-                        ? 'bg-[#00E5FF] text-[#0B0B0E] border-[#00E5FF]'
-                        : 'bg-[#14141A] text-white border-[#262632]'
+                        ? 'bg-white text-black border-white/40'
+                        : 'bg-[#0B0B0F] text-white border-white/[0.08]'
                     }`}
                   >
                     1080p Full HD
@@ -317,8 +333,8 @@ export function AndroidMobilePreview({
                     onClick={() => onChangeResolution('2k')}
                     className={`min-h-[52px] rounded-2xl border text-xs font-semibold ${
                       settings.exportResolution === '2k'
-                        ? 'bg-[#FF007F] text-white border-[#FF007F]'
-                        : 'bg-[#14141A] text-white border-[#262632]'
+                        ? 'bg-white text-black border-white/40'
+                        : 'bg-[#0B0B0F] text-white border-white/[0.08]'
                     }`}
                   >
                     2K Ultra
@@ -334,10 +350,10 @@ export function AndroidMobilePreview({
                       key={fps}
                       type="button"
                       onClick={() => onChangeFps(fps as ExportFps)}
-                      className={`min-h-[48px] rounded-2xl border text-xs font-mono font-semibold ${
+                      className={`min-h-[48px] rounded-2xl border text-xs font-mono font-semibold tabular-nums ${
                         settings.exportFps === fps
-                          ? 'bg-[#1B1B23] text-[#00E5FF] border-[#00E5FF]'
-                          : 'bg-[#14141A] text-[#C7CCD8] border-[#262632]'
+                          ? 'bg-[#14141A] text-white border-white/[0.45]'
+                          : 'bg-[#0B0B0F] text-[#D4D4D8] border-white/[0.08]'
                       }`}
                     >
                       {fps} fps
@@ -346,20 +362,17 @@ export function AndroidMobilePreview({
                 </div>
               </div>
 
-              <label className="min-h-[48px] flex items-center justify-between bg-[#14141A] border border-[#262632] rounded-2xl px-4 text-xs text-white">
-                <span>Incluir audio</span>
-                <input
-                  type="checkbox"
-                  checked={settings.audioEnabled}
-                  onChange={(e) => onToggleAudio(e.target.checked)}
-                  className="w-4 h-4 accent-[#00E5FF]"
-                />
-              </label>
+              <MonolithSwitch
+                label="Incluir audio"
+                checked={settings.audioEnabled}
+                onChange={onToggleAudio}
+                className="bg-[#0B0B0F] rounded-2xl px-4"
+              />
 
               <button
                 type="button"
                 onClick={onStartExport}
-                className="w-full min-h-[48px] rounded-2xl bg-[#00E5FF] text-[#0B0B0E] text-xs font-bold flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] rounded-2xl accent-gradient text-white text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-[transform,opacity]"
               >
                 <Download className="w-4 h-4" />
                 Exportar video WebM ahora
@@ -368,16 +381,16 @@ export function AndroidMobilePreview({
               <button
                 type="button"
                 onClick={onDownloadAndroidZip}
-                className="w-full min-h-[48px] rounded-2xl bg-[#14141A] border border-[#FF007F]/60 text-white text-xs font-semibold flex items-center justify-center gap-2"
+                className="w-full min-h-[48px] rounded-2xl bg-[#0B0B0F] border border-white/25 text-white text-xs font-semibold flex items-center justify-center gap-2 hover:border-white/40 transition-colors"
               >
-                <Download className="w-4 h-4 text-[#FF007F]" />
+                <Download className="w-4 h-4 text-[#D4D4D8]" />
                 Descargar proyecto Android (.zip)
               </button>
 
               <button
                 type="button"
                 onClick={onOpenCodePanel}
-                className="w-full min-h-[44px] rounded-2xl bg-[#0B0B0E] border border-[#262632] text-xs text-[#C7CCD8] hover:text-white"
+                className="w-full min-h-[48px] rounded-2xl bg-[#000000] border border-white/[0.08] text-xs text-[#D4D4D8] hover:text-white hover:border-white/20 transition-colors"
               >
                 Ver código Kotlin y Jetpack Compose
               </button>
@@ -388,7 +401,7 @@ export function AndroidMobilePreview({
         {/* Barra inferior fija de 4 pestañas (estándar Android Material 3) */}
         <nav
           aria-label="Navegación móvil Android"
-          className="h-16 grid grid-cols-4 items-center bg-[#14141A] border-t border-[#262632] px-2 shrink-0"
+          className="h-16 grid grid-cols-4 items-center bg-[#0B0B0F] border-t border-white/[0.08] px-2 shrink-0"
         >
           {(
             [
@@ -408,12 +421,12 @@ export function AndroidMobilePreview({
               >
                 <div
                   className={`px-3 py-1 rounded-full transition-colors ${
-                    active ? 'bg-[#00E5FF] text-[#0B0B0E]' : 'text-[#9CA3AF]'
+                    active ? 'accent-gradient text-white' : 'text-[#9CA3AF]'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
-                <span className={`text-[10px] font-medium ${active ? 'text-[#00E5FF]' : 'text-[#9CA3AF]'}`}>
+                <span className={`text-[10px] font-medium ${active ? 'text-white' : 'text-[#9CA3AF]'}`}>
                   {label}
                 </span>
               </button>
@@ -423,7 +436,7 @@ export function AndroidMobilePreview({
       </div>
 
       {/* Guía rápida lateral en escritorio */}
-      <div className="w-full max-w-sm bg-[#14141A] border border-[#262632] rounded-2xl p-5 space-y-4">
+      <div className="w-full max-w-sm min-w-0 bg-[#0B0B0F] border border-white/[0.08] rounded-2xl p-5 space-y-4">
         <div>
           <h2 className="font-display text-lg font-bold text-white">Vista previa UI/UX Android</h2>
           <p className="text-xs text-[#9CA3AF] mt-1 leading-relaxed">
@@ -431,29 +444,35 @@ export function AndroidMobilePreview({
           </p>
         </div>
 
-        <div className="space-y-2.5 text-xs text-[#C7CCD8] border-t border-[#262632] pt-3">
-          <div className="flex justify-between">
-            <span className="text-[#9CA3AF]">Target SDK</span>
-            <span className="font-mono text-[#00E5FF]">Android 17 (API 37)</span>
+        <div className="space-y-2.5 text-xs text-[#D4D4D8] border-t border-white/[0.08] pt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 min-w-0">
+            <span className="text-[#9CA3AF] shrink-0">Target SDK</span>
+            <span className="font-mono text-white tabular-nums break-words text-right min-w-0">
+              Android 17 (API 37)
+            </span>
           </div>
-          <div className="flex justify-between">
-            <span className="text-[#9CA3AF]">Mínimo</span>
-            <span className="font-mono text-white">Android 8.0 (API 26)</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 min-w-0">
+            <span className="text-[#9CA3AF] shrink-0">Mínimo</span>
+            <span className="font-mono text-white tabular-nums break-words text-right min-w-0">
+              Android 8.0 (API 26)
+            </span>
           </div>
-          <div className="flex justify-between">
-            <span className="text-[#9CA3AF]">Reproducción</span>
-            <span className="font-mono text-[#FF007F]">Media3 1.11.2</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 min-w-0">
+            <span className="text-[#9CA3AF] shrink-0">Reproducción</span>
+            <span className="font-mono text-[#D4D4D8] tabular-nums break-words text-right min-w-0">
+              Media3 1.11.2
+            </span>
           </div>
-          <div className="flex justify-between">
-            <span className="text-[#9CA3AF]">Arquitectura</span>
-            <span className="text-white">1 Activity · Compose puro</span>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 min-w-0">
+            <span className="text-[#9CA3AF] shrink-0">Arquitectura</span>
+            <span className="text-white break-words text-right min-w-0">1 Activity · Compose puro</span>
           </div>
         </div>
 
         <button
           type="button"
           onClick={onDownloadAndroidZip}
-          className="w-full min-h-[44px] rounded-xl bg-[#00E5FF] text-[#0B0B0E] text-xs font-bold flex items-center justify-center gap-2 hover:bg-[#33ECFF]"
+          className="w-full min-h-[48px] rounded-xl accent-gradient text-white text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-[transform,opacity]"
         >
           <Download className="w-4 h-4" />
           Descargar proyecto Kotlin (.zip)
@@ -462,7 +481,7 @@ export function AndroidMobilePreview({
         <button
           type="button"
           onClick={onOpenCodePanel}
-          className="w-full min-h-[44px] rounded-xl bg-[#0B0B0E] border border-[#262632] text-xs text-white hover:border-[#00E5FF]/60"
+          className="w-full min-h-[44px] rounded-xl bg-[#000000] border border-white/[0.08] text-xs text-white hover:border-white/25"
         >
           Inspeccionar archivos Android
         </button>
