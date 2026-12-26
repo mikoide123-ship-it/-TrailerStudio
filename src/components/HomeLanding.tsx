@@ -3,7 +3,6 @@ import {
   ChevronRight,
   Clapperboard,
   Cloud,
-  Film,
   Plus,
 } from 'lucide-react';
 import { Hero3DStage } from './hero/Hero3DStage';
@@ -38,9 +37,13 @@ export function HomeLanding({
       {/* Header minimalista: marca a la izquierda e ícono de utilidad a la derecha */}
       <header className="w-full max-w-7xl mx-auto h-16 px-5 sm:px-8 flex items-center justify-between border-b border-white/[0.06]">
         <div className="flex items-center gap-2.5 select-none">
-          <span className="w-7 h-7 rounded-lg bg-[#0B0B0F] border border-white/[0.10] flex items-center justify-center">
-            <Film className="w-3.5 h-3.5 text-white" strokeWidth={1.75} />
-          </span>
+          <img
+            src="/app-icon.png"
+            alt="Trailer Studio"
+            width={28}
+            height={28}
+            className="w-7 h-7 rounded-lg border border-white/[0.12] object-cover shrink-0"
+          />
           <span className="font-display text-[15px] sm:text-base font-semibold tracking-[-0.02em] text-white">
             Trailer Studio
           </span>
