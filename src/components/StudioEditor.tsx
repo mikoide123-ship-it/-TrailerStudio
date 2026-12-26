@@ -137,6 +137,7 @@ export default function StudioEditor({
   const [mediaItems, setMediaItems] = useState<UploadedMediaItem[]>([]);
   const [exportModalOpen, setExportModalOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'escritorio' | 'movil'>('escritorio');
+  const [coverMode, setCoverMode] = useState(false);
   const [pulsingSfx, setPulsingSfx] = useState<SfxCue | null>(null);
   const sfxPulseTimerRef = useRef<number | null>(null);
   const lastAppliedNonceRef = useRef(0);
@@ -982,22 +983,40 @@ export default function StudioEditor({
         {/* Área principal (siempre montada para conservar el contexto WebGL) */}
         <main
           id="inicio"
-          className={viewMode === 'movil' ? 'hidden' : 'flex-1 flex flex-col lg:flex-row lg:items-start min-h-0'}
+          className={
+            viewMode === 'movil'
+              ? 'hidden'
+              : coverMode
+                ? 'flex-1 flex flex-col items-center w-full max-w-[420px] mx-auto px-2 pb-4 min-h-0 overflow-x-clip'
+                : 'flex-1 flex flex-col lg:flex-row lg:items-start min-h-0'
+          }
         >
           {/* Escenario central 9:16: en móvil usa contents para que el visor sticky persista sobre todo el scroll; en PC se ancla en columna fija lg:sticky */}
-          <section className="contents lg:flex lg:flex-1 lg:flex-col lg:items-center lg:justify-between lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:px-10 lg:py-5 lg:gap-4 lg:min-w-0">
-            <div className="w-full max-w-2xl mx-auto px-4 sm:px-6 lg:px-0 pt-4 pb-2 lg:py-0 flex flex-wrap items-center justify-between gap-2">
+          <section
+            className={
+              coverMode
+                ? 'w-full flex flex-col items-center gap-2 pt-2 min-w-0'
+                : 'contents lg:flex lg:flex-1 lg:flex-col lg:items-center lg:justify-between lg:sticky lg:top-16 lg:h-[calc(100vh-4rem)] lg:px-10 lg:py-5 lg:gap-4 lg:min-w-0'
+            }
+          >
+            <div
+              className={`w-full max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-2 ${
+                coverMode ? 'px-2 py-1' : 'px-4 sm:px-6 lg:px-0 pt-4 pb-2 lg:py-0'
+              }`}
+            >
               <div className="min-w-0">
-                <h1 className="font-display text-lg font-semibold tracking-[-0.02em] text-white truncate">{story.title}</h1>
+                <h1 className={`font-display font-semibold tracking-[-0.02em] text-white truncate ${coverMode ? 'text-sm' : 'text-lg'}`}>
+                  {story.title}
+                </h1>
                 <p className="text-xs text-[#9CA3AF] tabular-nums">
-                  9:16 · {WORLD_THEMES[story.themeId].name} · Plano {activeShotInfo.index + 1}/{story.shots.length} ·{' '}
-                  {CAMERA_LABELS[activeShotInfo.shot.camera]}
-                  {globalEffects.filter((e) => e.enabled).length > 0 &&
+                  {coverMode ? 'Z Flip6 Cover · 9:16' : `9:16 · ${WORLD_THEMES[story.themeId].name} · Plano ${activeShotInfo.index + 1}/${story.shots.length} · ${CAMERA_LABELS[activeShotInfo.shot.camera]}`}
+                  {!coverMode &&
+                    globalEffects.filter((e) => e.enabled).length > 0 &&
                     ` · ${globalEffects.filter((e) => e.enabled).length} ef. globales`}
                 </p>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
                 <div className="flex items-center gap-1 p-1 bg-[#0B0B0F] border border-white/[0.08] rounded-lg">
                   <button
                     type="button"
@@ -1027,12 +1046,29 @@ export default function StudioEditor({
 
                 <button
                   type="button"
-                  onClick={() => setViewMode('movil')}
-                  className="px-2.5 py-2 text-xs font-medium rounded-lg bg-[#0B0B0F] border border-white/[0.08] text-[#D4D4D8] hover:text-white hover:border-white/25 flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                  onClick={() => setCoverMode((prev) => !prev)}
+                  aria-pressed={coverMode}
+                  title="Modo adaptable para pantalla externa Galaxy Z Flip6 (FlexWindow)"
+                  className={`px-2.5 py-2 text-xs font-medium rounded-lg border flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 ${
+                    coverMode
+                      ? 'accent-gradient border-transparent text-white font-semibold'
+                      : 'bg-[#0B0B0F] border-white/[0.08] text-[#D4D4D8] hover:text-white hover:border-white/25'
+                  }`}
                 >
-                  <Smartphone className="w-3.5 h-3.5 text-[#D4D4D8]" />
-                  Android UI/UX
+                  <Smartphone className="w-3.5 h-3.5" />
+                  {coverMode ? 'Salir Z Flip6' : 'Z Flip6 Cover'}
                 </button>
+
+                {!coverMode && (
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('movil')}
+                    className="px-2.5 py-2 text-xs font-medium rounded-lg bg-[#0B0B0F] border border-white/[0.08] text-[#D4D4D8] hover:text-white hover:border-white/25 flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
+                  >
+                    <Smartphone className="w-3.5 h-3.5 text-[#D4D4D8]" />
+                    Android UI/UX
+                  </button>
+                )}
               </div>
             </div>
 
